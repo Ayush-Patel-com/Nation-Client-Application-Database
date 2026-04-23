@@ -1,0 +1,52 @@
+#!/bin/bash
+
+# List of cities in "City|Province|Country|Population" format
+cities=(
+    "New York|New York|USA|8419600"
+    "Los Angeles|California|USA|3980400"
+    "Toronto|Ontario|Canada|2930000"
+    "Vancouver|British Columbia|Canada|675218"
+    "London|England|UK|8982000"
+    "Paris|Île-de-France|France|2148000"
+    "Berlin|Berlin|Germany|3769000"
+    "Madrid|Madrid|Spain|3223000"
+    "Rome|Lazio|Italy|2873000"
+    "Tokyo|Tokyo|Japan|13960000"
+    "Osaka|Osaka|Japan|2691000"
+    "Beijing|Beijing|China|21540000"
+    "Shanghai|Shanghai|China|24240000"
+    "Seoul|Seoul|South Korea|9733509"
+    "Mumbai|Maharashtra|India|20411000"
+    "Delhi|Delhi|India|16787941"
+    "Sydney|New South Wales|Australia|5312163"
+    "Melbourne|Victoria|Australia|5078193"
+    "São Paulo|São Paulo|Brazil|12252023"
+    "Rio de Janeiro|Rio de Janeiro|Brazil|6748000"
+    "Buenos Aires|Buenos Aires|Argentina|2890000"
+    "Cape Town|Western Cape|South Africa|433688"
+    "Johannesburg|Gauteng|South Africa|5635127"
+    "Moscow|Moscow|Russia|12615279"
+    "Saint Petersburg|Leningrad|Russia|5383890"
+    "Mexico City|Mexico City|Mexico|9209944"
+    "Guadalajara|Jalisco|Mexico|1495182"
+    "Cairo|Cairo|Egypt|9909000"
+    "Istanbul|Istanbul|Turkey|15519267"
+    "Bangkok|Bangkok|Thailand|8305218"
+    "Jakarta|Jakarta|Indonesia|10770487"
+    "Singapore|Singapore|Singapore|5685807"
+    "Dubai|Dubai|UAE|3331420"
+    "Abu Dhabi|Abu Dhabi|UAE|1482816"
+    "Lagos|Lagos|Nigeria|14900000"
+    "Nairobi|Nairobi|Kenya|4397073"
+    "Kuala Lumpur|Federal Territory|Malaysia|1773210"
+    "Hanoi|Hanoi|Vietnam|8073000"
+    "Ho Chi Minh City|Ho Chi Minh|Vietnam|8904677"
+)
+
+# Loop through cities and call add-city for each
+for city in "${cities[@]}"; do
+    IFS='|' read -r cityName province country population <<< "$city"
+    ./add-city "$cityName" "$province" "$country" "$population"
+done
+
+echo "Database population complete."

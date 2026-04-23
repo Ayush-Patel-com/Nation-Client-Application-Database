@@ -1,0 +1,21 @@
+#!/bin/bash
+
+
+# Check if all arguments are provided
+if [ $# -ne 4 ]; then
+    echo "Usage: $0 <cityName> <province> <countryName> <population>"
+    exit 1
+fi
+
+# Assign arguments to variables
+cityName=$1
+province=$2
+country=$3
+population=$4
+
+# Format JSON payload
+city="{\"cityName\":\"$cityName\",\"province\":\"$province\",\"population\":$population}"
+
+# Use curl to POST the JSON data
+curl -s  -X POST -H "Content-Type: application/json" -d  "$city" localhost:8080/api/countries/$country
+

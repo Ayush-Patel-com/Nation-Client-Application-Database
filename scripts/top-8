@@ -1,0 +1,11 @@
+#!/bin/bash
+
+./testapi Toronto Ontario Canada 6200000 
+./testapi Montreal Quebec Canada 4200000 
+./testapi Vancouver 'British Columbia' Canada 2700000 
+./testapi Calgary Alberta Canada 1600000 
+./testapi Edmonton Alberta Canada 1500000 
+./testapi Ottawa Ontario Canada 1600000 
+./testapi Winnipeg Manitoba Canada 825000 
+./testapi 'Quebec City' Quebec Canada 800000 
+
